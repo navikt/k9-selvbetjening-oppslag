@@ -49,7 +49,7 @@ internal class EnhetsregisterService(
         logger.logResponse(json)
 
         if (!json.has("navn")) {
-            logger.warn("Ingen navn tilgjenelig for organisasjon ${organisasjonsnummer}. Response = '$json'")
+            logger.warn("Ingen navn tilgjenelig for organisasjon ${organisasjonsnummer.maskert()}. Felter i responsen: ${json.propertyNames()}")
             return Enhet(
                 organisasjonsnummer = organisasjonsnummer,
                 navn = null,
@@ -86,3 +86,6 @@ internal class EnhetsregisterService(
         return LocalDate.parse(stringValue)
     }
 }
+
+// Viser bare de fire siste sifrene, så orgnr for enkeltpersonforetak ikke identifiserer personen i loggen.
+private fun String.maskert(): String = if (length <= 4) "*".repeat(length) else "*".repeat(length - 4) + takeLast(4)
